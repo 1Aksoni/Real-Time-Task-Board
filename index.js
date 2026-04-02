@@ -25,19 +25,15 @@ app.get("/", (req, res) => {
     return res.status(200).json({ message: "Hello from the server!" })
 })
 
-// Create HTTP server for Socket.io
 const server = http.createServer(app);
 
-// Initialize Socket.io
 const io = initSocket(server);
 
-// Attach io to request object for access in routes
 app.use((req, res, next) => {
     req.io = io;
     next();
 });
 
-// Add all routes after io middleware
 allRoutes(app);
 
 async function Server() {
